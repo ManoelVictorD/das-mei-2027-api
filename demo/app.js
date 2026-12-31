@@ -78,7 +78,7 @@ if (typeof document !== "undefined") {
         const item = document.createElement("li"); item.textContent = texto; return item;
       }));
       $("json-resposta").textContent = JSON.stringify(r, null, 2);
-    } catch (falha) { erro.textContent = falha.message; erro.hidden = false; }
+    } catch (falha) { erro.textContent = falha.message; erro.hidden = false; $("cbs").textContent = "não publicado para esta competencia"; }
   }
   const EXEMPLOS = {
     janeiro: { regime: "comercio", documento: "das_mensal", operacao: "sem_adicional", data: "2027-01-15", valor: "1000" },

@@ -13,17 +13,18 @@ import sys
 sys.path.insert(0, sys.argv[1])
 from das_mei_2027_api.core.aliquota import consultar, entrada_de_dict
 base = {"regime": "comercio", "documento": "das_mensal", "operacao": "sem_adicional",
-        "data_emissao": "2027-01-15", "valor_base": 1000}
+        "data_emissao": "2027-01-15"}
 r = consultar(entrada_de_dict(base))
-assert r["aliquota_cbs_percentual"] == 10.4, r
-assert r["aliquota_ibs_total_percentual"] == 0.1, r
-assert r["valor_cbs_centavos"] == 10400, r
-assert r["destaque"]["obrigatorio"] is True, r
-reduzida = consultar(entrada_de_dict({**base, "operacao": "reducao_60"}))
-assert reduzida["aliquota_cbs_percentual"] == 4.16, reduzida
-teste = consultar(entrada_de_dict({**base, "data_emissao": "2026-11-20"}))
-assert teste["aliquota_cbs_percentual"] == 0.9, teste
-assert teste["destaque"]["obrigatorio"] is True, teste
+assert r["total_centavos"] == 8815, r
+assert r["inss_centavos"] == 8715, r
+assert r["icms_centavos"] == 100, r
+assert r["vencimento"] == "2027-02-22", r
+serv = consultar(entrada_de_dict({**base, "regime": "servicos"}))
+assert serv["total_centavos"] == 9215, serv
+cam = consultar(entrada_de_dict({**base, "regime": "caminhoneiro"}))
+assert cam["inss_centavos"] == 20916, cam
+antigo = consultar(entrada_de_dict({**base, "data_emissao": "2026-12-15"}))
+assert antigo["total_centavos"] == 8205, antigo
 print("bateria OK")
 """
 

@@ -2,34 +2,28 @@
   "break": 100,
   "mutantes": [
     {
-      "nome": "cbs-padrão-menor",
+      "nome": "minimo-2027-menor",
       "arquivo": "src/das_mei_2027_api/core/aliquota.py",
-      "de": "CBS_REFERENCIA_2027 = Decimal(\"10.5\")",
-      "para": "CBS_REFERENCIA_2027 = Decimal(\"9.5\")"
+      "de": "SALARIO_MINIMO_2027 = Decimal(\"1743\")",
+      "para": "SALARIO_MINIMO_2027 = Decimal(\"1700\")"
     },
     {
-      "nome": "desconto-zerado",
+      "nome": "inss-menor",
       "arquivo": "src/das_mei_2027_api/core/aliquota.py",
-      "de": "REDUCAO_CBS_2027_2028 = Decimal(\"0.1\")",
-      "para": "REDUCAO_CBS_2027_2028 = Decimal(\"0\")"
+      "de": "INSS_PERCENTUAL = Decimal(\"5\")",
+      "para": "INSS_PERCENTUAL = Decimal(\"4\")"
     },
     {
-      "nome": "ibs-estadual-maior",
+      "nome": "icms-maior",
       "arquivo": "src/das_mei_2027_api/core/aliquota.py",
-      "de": "IBS_ESTADUAL_2027_2028 = Decimal(\"0.05\")",
-      "para": "IBS_ESTADUAL_2027_2028 = Decimal(\"0.5\")"
+      "de": "ICMS_FIXO = Decimal(\"1\")",
+      "para": "ICMS_FIXO = Decimal(\"2\")"
     },
     {
-      "nome": "destaque-atrasado",
+      "nome": "iss-maior",
       "arquivo": "src/das_mei_2027_api/core/aliquota.py",
-      "de": "DESTAQUE_OBRIGATORIO_DESDE = date(2026, 8, 3)",
-      "para": "DESTAQUE_OBRIGATORIO_DESDE = date(2027, 8, 3)"
-    },
-    {
-      "nome": "redução-60-errada",
-      "arquivo": "src/das_mei_2027_api/core/aliquota.py",
-      "de": "\"reducao_60\": Decimal(\"0.4\")",
-      "para": "\"reducao_60\": Decimal(\"0.6\")"
+      "de": "ISS_FIXO = Decimal(\"5\")",
+      "para": "ISS_FIXO = Decimal(\"6\")"
     }
   ]
 }
