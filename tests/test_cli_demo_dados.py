@@ -118,7 +118,13 @@ def test_contrato_demo_igual_api() -> None:
     demo = json.loads(processo.stdout)
     for caso, resultado_demo in zip(casos, demo, strict=True):
         esperado = consultar(entrada_de_dict(caso))
-        for campo in ("total_centavos", "inss_centavos", "icms_centavos", "iss_centavos", "vencimento"):
+        for campo in (
+            "total_centavos",
+            "inss_centavos",
+            "icms_centavos",
+            "iss_centavos",
+            "vencimento",
+        ):
             assert resultado_demo[campo] == esperado[campo], (caso, campo)
 
 

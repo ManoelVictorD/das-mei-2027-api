@@ -73,7 +73,7 @@ def main() -> int:
             relatório["larguras"][str(largura)] = medidas  # type: ignore[index]
             if medidas["rolagemHorizontal"]:
                 problemas.append(f"rolagem horizontal em {largura}px: {medidas}")
-            if largura == 390 and medidas["cbs"] != "10,4%":
+            if largura == 390 and medidas["cbs"] != "R$ 87,15":
                 problemas.append(f"demo não calculou o exemplo inicial: {medidas}")
 
         for nome, (largura, altura) in CAPTURAS.items():
@@ -127,7 +127,7 @@ def main() -> int:
             problemas.append("estado erro não mostrou o alerta")
         pagina.click('[data-exemplo="janeiro"]')
         pagina.wait_for_timeout(200)
-        if pagina.text_content("#cbs") != "10,4%":
+        if pagina.text_content("#cbs") != "R$ 87,15":
             problemas.append("recuperacao do erro não voltou ao exemplo calculado")
         relatório["estados"] = {"carregando": True, "vazio": True, "erro": True}
 

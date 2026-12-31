@@ -191,11 +191,26 @@ def criar_app(config: Config | None = None) -> FastAPI:
             "resumo": regra_dados["metodologia_resumo"],
             "modelo_declarado": [
                 "A atividade e informada por quem chama; a API nao classifica CNAE.",
-                "Salario minimo de R$ 1.743 desde 01/01/2027 (Decreto 13.219/2026), contra R$ 1.621 em 2026.",
-                "INSS do MEI de 5 por cento do minimo, 12 por cento para caminhoneiro; ICMS fixo de R$ 1 e ISS fixo de R$ 5 conforme a atividade.",
-                "Competencia de janeiro de 2027 com vencimento em 22/02/2027 porque o dia 20 cai em sabado.",
-                "Adicional fixo de R$ 1 de CBS e IBS com inicio adiado para 01/03/2027 e pendente de confirmacao: so como cenario.",
-                "Valores em centavos inteiros, arredondamento metade para cima, sem float binario no calculo.",
+                (
+                    "Salario minimo de R$ 1.743 desde 01/01/2027 (Decreto "
+                    "13.219/2026), contra R$ 1.621 em 2026."
+                ),
+                (
+                    "INSS do MEI de 5 por cento do minimo, 12 por cento para caminhoneiro; "
+                    "ICMS fixo de R$ 1 e ISS fixo de R$ 5 conforme a atividade."
+                ),
+                (
+                    "Competencia de janeiro de 2027 com vencimento em "
+                    "22/02/2027 porque o dia 20 cai em sabado."
+                ),
+                (
+                    "Adicional fixo de R$ 1 de CBS e IBS com inicio adiado para "
+                    "01/03/2027 e pendente de confirmacao: so como cenario."
+                ),
+                (
+                    "Valores em centavos inteiros, arredondamento metade "
+                    "para cima, sem float binario no calculo."
+                ),
             ],
             "limites": [
                 "Nao emite guia, nao acessa o PGMEI e nao substitui orientacao contabil.",

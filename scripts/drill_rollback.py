@@ -20,7 +20,7 @@ import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
 
-MARCADOR = "qual alíquota de CBS e IBS entra na nota"
+MARCADOR = "quanto fica o DAS do MEI em 2027"
 RAIZ_REPO = Path(__file__).resolve().parent.parent
 
 

@@ -48,7 +48,7 @@ def main() -> int:
         if carregando["ocupado"] != "false":
             problemas.append(f"aria-busy não liberou após carregar: {carregando}")
         cbs = pagina.text_content("#cbs")
-        if cbs != "10,4%":
+        if cbs != "R$ 87,15":
             problemas.append(f"exemplo inicial não calculou: {cbs}")
 
         # estado vazio: data fora do recorte não inventa alíquota
