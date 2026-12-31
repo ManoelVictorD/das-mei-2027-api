@@ -1,0 +1,23 @@
+{
+  "atualizado_em": "2026-12-31",
+  "versao_dados": "2026.12.31",
+  "natureza": "salario minimo de 2027 publicado; adicional de CBS e IBS pendente de confirmacao",
+  "fonte_dor": "DAS do MEI muda com o salario minimo de R$ 1.743 em 01/01/2027 e sistema ou contador ainda calcula com R$ 1.621.",
+  "metodologia_resumo": "Parcelas do DAS por atividade e competencia, com fundamento e vencimento; adicional de R$ 1 so como cenario declarado.",
+  "regra": {
+    "nome": "DAS do MEI 2027",
+    "cbs_referencia_2027_percentual": 1743,
+    "cbs_padrao_2027_percentual": 1621,
+    "destaque_obrigatorio_desde": "2027-01-01",
+    "salario_minimo_2027": 1743,
+    "salario_minimo_2026": 1621,
+    "inss_percentual": 5,
+    "inss_caminhoneiro_percentual": 12,
+    "icms_fixo": 1,
+    "iss_fixo": 5
+  },
+  "fontes": [
+    {"id": "decreto-13219-2026", "nome": "Decreto 13.219/2026", "assunto": "salario minimo de 2027", "fonte": "Diario Oficial da Uniao, Decreto 13.219 de 23/12/2026", "data_fonte": "2026-12-23", "data_conferencia": "2026-12-31"},
+    {"id": "pgmei-simples-nacional", "nome": "PGMEI e Portal do Simples Nacional", "assunto": "parcelas e vencimento do DAS-MEI", "fonte": "Regras do DAS-MEI conferidas em 31/12/2026; valor final sempre no PGMEI", "data_fonte": "2026-12-31", "data_conferencia": "2026-12-31"}
+  ]
+}
