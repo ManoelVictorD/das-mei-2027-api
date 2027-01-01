@@ -1,55 +1,42 @@
-# Operação da das-mei-2027-api
+# Runbook de operação: DAS MEI 2027 API
 
-API local que responde, para regime, documento, operação e data de
-emissão, qual CBS e qual IBS entram na nota, com vigência e fonte da
-norma. O erro que importa aqui é destacar alíquota de outro mês: em
-janeiro de 2027 a regra geral muda e quem segue no percentual do teste
-emite NF-e errada.
+O risco operacional aqui é valor velho com aparência de novo: DAS
+calculado com o salário mínimo anterior depois da virada de 2027.
 
-## Subida do serviço
+## Subida e conferência de entrada
+Suba com `docker compose up` ou pela CLI em
+`src/das_mei_2027_api/cli.py` para conferir um cálculo isolado antes de
+publicar. A demo estática sobe pelo workflow de Pages. Checklist de
+subida: `pytest` verde, contrato demo igual API verde, `GET /health`
+respondendo e uma competência de 2027 calculada à mão conferindo com
+o fundamento devolvido. Aviso de conferência no PGMEI faz parte da
+resposta e não pode sumir em refatoração.
 
-Suba com `das-mei-2027-api servir` ou, em contêiner,
-`docker compose up --build`. A configuração de ambiente está descrita
-em `.env.example` e a regra vigente mora em `data/regra-cbs-ibs.json`.
-Antes de publicar regra nova, rode a verificação completa do repo e
-confirme a resposta do exemplo central do README, a venda de janeiro
-de 2027 em Lucro Presumido.
+## Saúde e validade do dado
+O frescor em `data/frescor.json` reprova no CI quando a regra vence;
+salário mínimo novo sem atualização do dado é o incidente clássico
+deste produto. Uptime horário vigia demo e security.txt. Observe
+contagens de erro por atividade: pico de 422 numa atividade só indica
+vocabulário novo do cliente ou tabela incompleta, e a auditoria só com
+contagens existe para esse diagnóstico sem guardar dado do MEI.
 
-## Saúde e frescor da norma
+## Diagnóstico de valor divergente
+Reproduza por atividade e competência na CLI, confira a base em
+`src/das_mei_2027_api/core/aliquota.py` e a vigência declarada. Se o
+PGMEI mostrar outro valor, a fonte oficial manda: registre a
+divergência, corrija dado e fundamento juntos e rode a tabela de
+decisão. Webhook de mudança falhando segue o retry limitado testado em
+`tests/test_falha_rede.py`; não reenvie em laço manual.
 
-O sinal básico é `GET /health` respondendo; o sinal que realmente
-protege é o frescor de `data/frescor.json` dentro da validade. Frescor
-vencido no CI manda reconferir a norma da CBS e do IBS nas fontes
-citadas em `data/regra-cbs-ibs.json`, atualizar dado e data de
-conferência e só então publicar. Esticar validade sem reler a fonte é
-proibido neste repo, porque alíquota velha com data nova é o defeito.
+## Rollback
+Valor errado no ar: reverta o commit do dado na main, republique a
+demo e avise pelo webhook de mudança. Rollback não apaga competência
+já calculada por quem consumiu; por isso a resposta carrega vigência e
+fundamento, para o consumidor saber qual versão usou. Drill de
+rollback do CI mede a reversão antes de ela ser necessária.
 
-## Diagnóstico: alíquota errada e webhook mudo
-
-Alíquota contestada se reproduz com o caso completo da issue, regime,
-documento, operação e data, virando teste que falha antes da correção;
-a correção entra citando a fonte da norma. Webhook que não entrega:
-confira se a URL do receptor é https pública na porta 443, se ele
-valida o HMAC sobre o corpo bruto e se o serviço reiniciou, pois as
-assinaturas vivem em memória e somem no restart.
-
-## Rollback da regra
-
-Não há banco nem migração: voltar é publicar a tag anterior, e a regra
-volta junto porque está versionada em `data/regra-cbs-ibs.json`. O
-drill de `scripts/drill_rollback.py` exercita esse retorno a cada
-push, publicando o artefato, injetando versão defeituosa, detectando
-pelo `GET /health` e medindo o RTO. Depois do retorno, confira a saúde,
-rode a verificação completa e anote causa e correção no CHANGELOG
-antes de republicar a alíquota com a fonte reconferida.
-
-## Postmortem e escalação
-
-Incidente relevante fechado vira registro escrito neste repositório,
-com impacto, linha do tempo, causas contribuintes e ações preventivas
-com dono e prazo, revisado antes de fechar e ligado ao commit da
-correção. A referência é o capítulo 15 do Google SRE Book, Postmortem
-Culture, critério inserido no catálogo em 2026-12-22: sem apontar
-pessoa como causa, porque quem falhou foi o sistema. Erro de alíquota
-vai para issue com o caso inteiro; falha de segurança segue o canal
-privado do SECURITY.md. O mantenedor é o dono do repositório.
+## Escalação e responsáveis
+Segurança pelo relato privado; divergência de norma escala para a
+fonte oficial citada, nunca para chute. Mantenedor único registra na
+issue o que foi conferido, o commit da correção e a competência
+afetada, e só fecha com a demo e a API concordando de novo.
