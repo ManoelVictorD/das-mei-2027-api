@@ -21,6 +21,7 @@ function vencimento(ano, mes) {
 function consultar(entrada) {
   const data = entrada.dataEmissao;
   const ano = Number(data.slice(0, 4)), mes = Number(data.slice(5, 7));
+  if (data < "2026-01-01" || data > "2027-12-31") throw new Error("Competencia fora do recorte suportado de 2026-01 a 2027-12: valor nao publicado para esta competencia.");
   const minimo = data >= "2027-01-01" ? 174300 : 162100;
   const percentual = entrada.regime === "caminhoneiro" ? 12 : 5;
   const inss = Math.round(minimo * percentual / 100);
